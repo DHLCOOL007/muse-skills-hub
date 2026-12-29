@@ -1,0 +1,31 @@
+# Secrets — never commit
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*
+*credentials*
+*secret*
+*secrets*
+*token*
+*.token
+id_rsa*
+id_ed25519*
+.aws/
+.gnupg/
+.ssh/
+.netrc
+.wallets.json
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+# Dependencies / build
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
