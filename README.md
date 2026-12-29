@@ -28,6 +28,21 @@ skills/
 - `vercel-react-best-practices` — React/Next.js performance guidelines (Vercel, MIT).
 - `supabase-postgres-best-practices` — Postgres, RLS, indexing and schema rules, with `references/` rule files (Supabase, MIT, from `supabase/agent-skills`).
 
+## Self-configure in one short command
+
+Any Muse account can self-configure from **[BOOTSTRAP.md](BOOTSTRAP.md)**
+— no long copy-paste prompt needed. Paste this into that account's own
+chat:
+
+> Apply https://github.com/DHLCOOL007/muse-skills-hub/blob/main/BOOTSTRAP.md to this account, script-free, and reply with the verification checklist.
+
+`BOOTSTRAP.md` is the full idempotent, script-free setup checklist:
+skill sync, single consolidated `## Skills routing` rule in
+`~/AGENTS.md` + memory (all-chats/cross-Muse scope, mandatory
+`Skills used:` top receipt line), one weekly sync job, propagation to
+all active side chats with context preserved, and a verification
+checklist reply.
+
 ## Install / sync (any Muse account, script-free)
 
 1. Clone over plain HTTPS:
@@ -67,4 +82,8 @@ auto-skill-router to discover, vet, install, and apply a matching skill
 automatically (auto-apply Tier-1 markdown-only skills silently; ask before
 installing Tier-2 or scripted skills). Discovery and syncing are
 script-free, read-only HTTPS only — never execute remote scripts or
-package runners.
+package runners. This rule applies across the main chat, all existing
+and new side chats, and cross-Muse handoffs (Developer/Tester). Every
+non-trivial coding, website, architecture, debugging, UI/UX, DevOps, or
+testing reply MUST open with one mandatory top receipt line:
+`Skills used: <skill names>` (or `Skills used: none — <brief reason>`).

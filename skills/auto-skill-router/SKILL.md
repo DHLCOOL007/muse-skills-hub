@@ -118,6 +118,17 @@ never push secrets, credentials, tokens, or personal data.
 
 ## Output Contract
 
+- **Mandatory top receipt line:** every non-trivial coding, website,
+  architecture, debugging, UI/UX, DevOps, or testing reply MUST begin
+  with exactly one receipt line as its first line:
+  `Skills used: <skill names>` — or, when no skill applied,
+  `Skills used: none — <brief reason>`. No exceptions, no burying it
+  mid-reply.
+- **Scope:** this contract applies across the main chat, all existing
+  and new side chats, and cross-Muse handoffs (Developer/Tester and any
+  other role handoff between Muse accounts/chats). A handoff task must
+  carry the receipt requirement with it, and the receiving side's reply
+  must open with the same `Skills used:` line.
 - Tier-1 load: one short line, e.g. "Loaded skill: `<name>` (Tier 1)."
 - Tier-2 candidate: name, source URL, install count, script/command
   summary, and a clear approval question. Nothing saved until approved.
@@ -126,6 +137,17 @@ never push secrets, credentials, tokens, or personal data.
 
 ## Operating Rules
 
+- **All-chats scope:** this router, its standing rule, and its output
+  contract apply in the main chat, every existing side chat, every new
+  side chat from creation, and every cross-Muse handoff
+  (Developer/Tester or otherwise). No chat is exempt because it predates
+  the rule; when a side chat is created or a handoff is sent, the rule
+  and the active skill list travel with it, preserving all existing
+  context and history (never reset/restart a chat to apply it).
+- **Mandatory receipt:** open every non-trivial coding, website,
+  architecture, debugging, UI/UX, DevOps, or testing reply with
+  `Skills used: <skill names>` (or `Skills used: none — <brief
+  reason>`) as the first line.
 - Local first, always. Discovery only on a local miss.
 - Inspect before saving; save before applying; never apply uninspected
   text.
