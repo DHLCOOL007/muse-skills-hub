@@ -68,10 +68,10 @@ checklist reply.
 3. For each `skills/*/SKILL.md`, verify YAML `name`/`description`
    frontmatter as plain text; skip any skill that fails validation.
 4. Copy `*.md` files recursively inside each `skills/<skill-name>/`
-   directory into `~/workspace/skills/<skill-name>/`, preserving
+   directory into `~/workspace/custom-skills/<skill-name>/`, preserving
    subfolder structure and ignoring every non-`.md` file, without deleting or overwriting
-   unrelated local or built-in skills.
-5. Verify `~/workspace/skills/auto-skill-router/SKILL.md` exists with
+   unrelated local custom skills already in `~/workspace/custom-skills/` or built-in skills.
+5. Verify `~/workspace/custom-skills/auto-skill-router/SKILL.md` exists with
    valid frontmatter, then clean up `/tmp/muse-skills-sync`.
 
 Discovery of new skills is likewise read-only HTTPS only: web search,
@@ -85,7 +85,7 @@ find/install commands, ever.
 - Tier 1 (auto-install): markdown-only skills from trusted sources
   (`vercel-labs`, `anthropics`, `microsoft`,
   `aicodedecode/awesome-muse-skills`) or 1,000+ installs on skills.sh,
-  inspected as plain text before copying into `~/workspace/skills/`.
+  inspected as plain text before copying into `~/workspace/custom-skills/`.
 - Tier 2 (ask first): unknown authors, <1,000 installs, or any skill with
   scripts/executables/auth steps. Nothing is saved until the owner
   approves.
@@ -94,7 +94,7 @@ find/install commands, ever.
 ## Standing rule for each Muse account
 
 Before starting any coding, development, debugging, UI, or technical task,
-check `~/workspace/skills/` first. If no local skill matches, run
+check `~/workspace/custom-skills/` first. If no local skill matches, run
 auto-skill-router to discover, vet, install, and apply a matching skill
 automatically (auto-apply Tier-1 markdown-only skills silently; ask before
 installing Tier-2 or scripted skills). Discovery and syncing are

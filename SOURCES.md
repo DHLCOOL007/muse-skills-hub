@@ -32,7 +32,7 @@ the full diff as plain text and enforce ALL gates before any update:
 
 All gates pass → update the skill, refresh this table (pinned hash +
 last vetted date), commit + push to `main`, sync local
-`~/workspace/skills/`, and send Dr DHL a concise 3-line changelog.
+`~/workspace/custom-skills/`, and send Dr DHL a concise 3-line changelog.
 Any gate fails or upstream structure breaks unexpectedly → do NOT
 push; pause and alert Dr DHL with the exact flagged diff.
 

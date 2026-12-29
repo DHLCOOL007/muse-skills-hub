@@ -20,9 +20,9 @@ nothing that is already correct and creates zero duplicates.
 - For each `skills/*/SKILL.md`, validate YAML `name`/`description`
   frontmatter as plain text. Skip (and report) any skill that fails.
 - Copy `*.md` files recursively inside each `skills/<skill-name>/`
-  directory into `~/workspace/skills/<skill-name>/`, preserving
+  directory into `~/workspace/custom-skills/<skill-name>/`, preserving
   subfolder structure and ignoring every non-`.md` file. Never delete or overwrite
-  unrelated local or built-in skills.
+  unrelated local custom skills already in `~/workspace/custom-skills/` or built-in skills.
 - Remove `/tmp/muse-skills-sync` when done.
 - Expected skills include `auto-skill-router`,
   `vercel-react-best-practices`, `supabase-postgres-best-practices`
@@ -39,7 +39,7 @@ memory. If older/duplicate versions exist, merge them into this single
 rule and delete the duplicates; never append a second copy:
 
 > Before starting any coding, development, debugging, UI, or technical
-> task, check `~/workspace/skills/` first. If no local skill matches,
+> task, check `~/workspace/custom-skills/` first. If no local skill matches,
 > run auto-skill-router to discover, vet, install, and apply a matching
 > skill automatically (auto-apply Tier-1 markdown-only skills silently;
 > ask before installing Tier-2 or scripted skills). Discovery and
@@ -63,7 +63,7 @@ job (no duplicates): it clones
 `https://github.com/DHLCOOL007/muse-skills-hub.git` to
 `/tmp/muse-skills-sync`, treats the repo as read-only data, validates
 frontmatter as plain text, copies `*.md` recursively inside each `skills/<skill-name>/` (preserving
-subfolders, ignoring non-`.md` files) into `~/workspace/skills/`, removes
+subfolders, ignoring non-`.md` files) into `~/workspace/custom-skills/`, removes
 `/tmp/muse-skills-sync`, and stays silent on clean no-change syncs
 (reporting only failures, installs/updates, or skipped skills). If a
 matching job already exists, keep it and do not create another.
@@ -79,7 +79,7 @@ mandatory `Skills used:` receipt requirement with them.
 
 ### 5. Verification checklist (reply with this, filled in)
 
-- [ ] Skills installed in `~/workspace/skills/`: list each skill with
+- [ ] Skills installed in `~/workspace/custom-skills/`: list each skill with
       frontmatter `name`/`description` and file count (including
       `references/*.md` counts).
 - [ ] `~/AGENTS.md`: exactly one `## Skills routing` rule, matching

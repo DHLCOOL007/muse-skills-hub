@@ -4,7 +4,7 @@ Two-tier layout so agent skill routing never gets diluted:
 
 - **`skills/` — active tier, maximum 10 skills.** These are the
   active-stack skills auto-synced to every Muse account
-  (`~/workspace/skills/`) by the weekly script-free sync. If it is in
+  (`~/workspace/custom-skills/`) by the weekly script-free sync. If it is in
   `skills/`, every account loads awareness of it — so only proven,
   stack-relevant skills belong here.
 - **`catalog/` — deferred tier, no auto-sync.** Deferred, niche, or
