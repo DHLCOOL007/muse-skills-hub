@@ -89,8 +89,10 @@ Weekly sync is Markdown-only file copying, never script execution:
    from it.
 3. For each `skills/*/SKILL.md`, verify YAML `name`/`description`
    frontmatter as plain text; skip (and report) any skill that fails.
-4. Copy only `skills/*/SKILL.md` and any `skills/*/references/*.md` into
-   `~/workspace/skills/<skill-name>/`, without deleting or overwriting
+4. Copy `*.md` files recursively inside each `skills/<skill-name>/`
+   directory into `~/workspace/skills/<skill-name>/`, preserving
+   subfolder structure (e.g. `references/`, `core/`, `debugging/`) and
+   ignoring every non-`.md` file, without deleting or overwriting
    unrelated local or built-in skills.
 5. Clean up `/tmp/muse-skills-sync`.
 
@@ -118,12 +120,25 @@ never push secrets, credentials, tokens, or personal data.
 
 ## Output Contract
 
-- **Mandatory top receipt line:** every non-trivial coding, website,
-  architecture, debugging, UI/UX, DevOps, or testing reply MUST begin
-  with exactly one receipt line as its first line:
-  `Skills used: <skill names>` — or, when no skill applied,
-  `Skills used: none — <brief reason>`. No exceptions, no burying it
-  mid-reply.
+- **Rule-level verification (anti-theater):** naming a skill is not
+  using it. Before writing code, migrations, or tests, open the
+  relevant skill's `SKILL.md` AND the 1–2 exact rule/reference files
+  for the task (never bulk-load a whole guide library), and apply
+  those specific rules. If you did not open a rule file, do not claim
+  the skill.
+- **Mandatory top receipt line:** on non-trivial coding, architecture,
+  DB, UI/a11y, debugging, or testing replies ONLY, begin with exactly
+  one receipt line as the first line:
+  `Skills used: <skill-name> (<exact rule or reference file>)` — or,
+  when no skill applied, `Skills used: none — <brief reason>`.
+  The parenthetical must name the exact rule/reference file actually
+  opened (e.g. `references/command.md`, `core/locators.md`), not a
+  vague topic. No burying it mid-reply.
+- **Receipt ban (anti-theater):** NEVER print `Skills used:` on
+  routine relays, deploy/status updates, greetings, acknowledgements,
+  or non-technical/meta chats. The receipt is proof of rule-level
+  work, not decoration; printing it where no technical work happened
+  is theater and is forbidden.
 - **Scope:** this contract applies across the main chat, all existing
   and new side chats, and cross-Muse handoffs (Developer/Tester and any
   other role handoff between Muse accounts/chats). A handoff task must
@@ -144,10 +159,16 @@ never push secrets, credentials, tokens, or personal data.
   the rule; when a side chat is created or a handoff is sent, the rule
   and the active skill list travel with it, preserving all existing
   context and history (never reset/restart a chat to apply it).
-- **Mandatory receipt:** open every non-trivial coding, website,
-  architecture, debugging, UI/UX, DevOps, or testing reply with
-  `Skills used: <skill names>` (or `Skills used: none — <brief
-  reason>`) as the first line.
+- **Rule-level verification:** before writing code, migrations, or
+  tests, open the relevant `SKILL.md` and 1–2 exact rule/reference
+  files for the task and apply those rules. Never bulk-load guide
+  libraries; never claim a skill whose rule files you did not open.
+- **Mandatory receipt:** open non-trivial coding, architecture, DB,
+  UI/a11y, debugging, or testing replies ONLY with
+  `Skills used: <skill-name> (<exact rule or reference file>)` (or
+  `Skills used: none — <brief reason>`) as the first line. Never
+  print `Skills used:` on routine relays, deploy/status updates,
+  greetings, or non-technical/meta chats.
 - Local first, always. Discovery only on a local miss.
 - Inspect before saving; save before applying; never apply uninspected
   text.

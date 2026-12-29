@@ -19,13 +19,17 @@ nothing that is already correct and creates zero duplicates.
   package-runner find/install command.
 - For each `skills/*/SKILL.md`, validate YAML `name`/`description`
   frontmatter as plain text. Skip (and report) any skill that fails.
-- Copy only `skills/*/SKILL.md` and `skills/*/references/*.md` into
-  `~/workspace/skills/<skill-name>/`. Never delete or overwrite
+- Copy `*.md` files recursively inside each `skills/<skill-name>/`
+  directory into `~/workspace/skills/<skill-name>/`, preserving
+  subfolder structure and ignoring every non-`.md` file. Never delete or overwrite
   unrelated local or built-in skills.
 - Remove `/tmp/muse-skills-sync` when done.
 - Expected skills include `auto-skill-router`,
-  `vercel-react-best-practices`, and
-  `supabase-postgres-best-practices` (with its `references/*.md`).
+  `vercel-react-best-practices`, `supabase-postgres-best-practices`
+  (with its `references/*.md`), `web-design-guidelines` (with bundled
+  `references/command.md`, strictly offline), and
+  `playwright-best-practices` (nested guide subfolders; index-first,
+  open only 1–2 guides per task).
 
 ### 2. Consolidate the standing rule (zero duplicates)
 
@@ -45,9 +49,12 @@ rule and delete the duplicates; never append a second copy:
 > remote scripts or package runners. This rule applies across the main
 > chat, all existing and new side chats, and cross-Muse handoffs
 > (Developer/Tester). Every non-trivial coding, website, architecture,
-> debugging, UI/UX, DevOps, or testing reply MUST open with one
-> mandatory top receipt line: `Skills used: <skill names>` (or
-> `Skills used: none — <brief reason>`).
+> DB, UI/a11y, debugging, or testing reply MUST open with one
+> mandatory top receipt line (never on routine relays, deploy/status
+> updates, greetings, or non-technical/meta chats), after rule-level
+> verification — opening the relevant `SKILL.md` and 1–2 exact
+> rule/reference files before writing code, migrations, or tests: `Skills used: <skill-name> (<exact rule or reference file>)` (or
+> `Skills used: none — <brief reason>`), after opening that exact rule file.
 
 ### 3. Weekly sync job (exactly one)
 
@@ -55,8 +62,8 @@ Verify or create ONE weekly recurring script-free Markdown-only sync
 job (no duplicates): it clones
 `https://github.com/DHLCOOL007/muse-skills-hub.git` to
 `/tmp/muse-skills-sync`, treats the repo as read-only data, validates
-frontmatter as plain text, copies only `skills/*/SKILL.md` and
-`skills/*/references/*.md` into `~/workspace/skills/`, removes
+frontmatter as plain text, copies `*.md` recursively inside each `skills/<skill-name>/` (preserving
+subfolders, ignoring non-`.md` files) into `~/workspace/skills/`, removes
 `/tmp/muse-skills-sync`, and stays silent on clean no-change syncs
 (reporting only failures, installs/updates, or skipped skills). If a
 matching job already exists, keep it and do not create another.

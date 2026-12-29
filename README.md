@@ -27,6 +27,8 @@ skills/
 - `auto-skill-router` — proactive skill discovery + two-tier safety vetting (owner's own).
 - `vercel-react-best-practices` — React/Next.js performance guidelines (Vercel, MIT).
 - `supabase-postgres-best-practices` — Postgres, RLS, indexing and schema rules, with `references/` rule files (Supabase, MIT, from `supabase/agent-skills`).
+- `web-design-guidelines` — UI/a11y review against bundled Web Interface Guidelines in `references/command.md`, strictly offline (Vercel, from `vercel-labs/agent-skills`).
+- `playwright-best-practices` — Playwright testing guides in nested subfolders; read `SKILL.md` as index, open only 1–2 guides per task (Currents.dev, MIT).
 
 ## Self-configure in one short command
 
@@ -51,8 +53,9 @@ checklist reply.
    from it.
 3. For each `skills/*/SKILL.md`, verify YAML `name`/`description`
    frontmatter as plain text; skip any skill that fails validation.
-4. Copy only `skills/*/SKILL.md` and any `skills/*/references/*.md` into
-   `~/workspace/skills/<skill-name>/`, without deleting or overwriting
+4. Copy `*.md` files recursively inside each `skills/<skill-name>/`
+   directory into `~/workspace/skills/<skill-name>/`, preserving
+   subfolder structure and ignoring every non-`.md` file, without deleting or overwriting
    unrelated local or built-in skills.
 5. Verify `~/workspace/skills/auto-skill-router/SKILL.md` exists with
    valid frontmatter, then clean up `/tmp/muse-skills-sync`.
@@ -84,6 +87,6 @@ installing Tier-2 or scripted skills). Discovery and syncing are
 script-free, read-only HTTPS only — never execute remote scripts or
 package runners. This rule applies across the main chat, all existing
 and new side chats, and cross-Muse handoffs (Developer/Tester). Every
-non-trivial coding, website, architecture, debugging, UI/UX, DevOps, or
-testing reply MUST open with one mandatory top receipt line:
-`Skills used: <skill names>` (or `Skills used: none — <brief reason>`).
+non-trivial coding, architecture, DB, UI/a11y, debugging, or testing reply MUST open with one mandatory top receipt line (never on routine relays, deploy/status updates, greetings, or non-technical/meta chats), after rule-level verification — opening the relevant `SKILL.md` and 1–2 exact rule/reference files before writing code, migrations, or tests:
+`Skills used: <skill-name> (<exact rule or reference file>)` (or
+`Skills used: none — <brief reason>`), after opening that exact rule file.
