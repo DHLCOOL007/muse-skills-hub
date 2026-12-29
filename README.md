@@ -22,6 +22,12 @@ skills/
     references/       # optional supporting Markdown files
 ```
 
+## Skills
+
+- `auto-skill-router` — proactive skill discovery + two-tier safety vetting (owner's own).
+- `vercel-react-best-practices` — React/Next.js performance guidelines (Vercel, MIT).
+- `supabase-postgres-best-practices` — Postgres, RLS, indexing and schema rules, with `references/` rule files (Supabase, MIT, from `supabase/agent-skills`).
+
 ## Install / sync (any Muse account, script-free)
 
 1. Clone over plain HTTPS:
