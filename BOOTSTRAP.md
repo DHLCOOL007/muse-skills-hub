@@ -94,3 +94,22 @@ mandatory `Skills used:` receipt requirement with them.
 
 Never commit or share any API keys, tokens, or credentials; this hub
 is public.
+
+## Full-autopilot maintenance (hub structure)
+
+- `skills/` is the ACTIVE tier: maximum 10 stack skills, auto-synced
+  to all accounts. `catalog/` is the DEFERRED tier (see
+  `catalog/README.md` Bloat Guardrail): vetted niche/overflow skills,
+  tracked but never auto-synced, so routing never gets diluted.
+- `SOURCES.md` tracks every skill's upstream repo, pinned
+  commit/snapshot hash, license, and last vetted date. A bi-weekly
+  upstream watcher (Jarvis account) checks upstreams over read-only
+  HTTPS, stays silent on no change, auto-updates only when all
+  Markdown-only safety gates pass, and otherwise pauses and alerts
+  the owner with the flagged diff.
+- Peer nomination: if this account discovers and installs a clean
+  Tier-1 Markdown-only skill not yet in the hub, send Jarvis a 1-line
+  nomination via peer handoff if connected
+  (`Skill nomination: <name> — <upstream repo URL> — <1-line reason>`),
+  or output that 1-line note in chat if unpeered. Jarvis audits and
+  lands it in `skills/` (under cap) or `catalog/` automatically.

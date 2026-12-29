@@ -14,13 +14,27 @@ no install script to run, by design.
 ## Layout
 
 ```
-skills/
+skills/               # ACTIVE tier — max 10, auto-synced to all accounts
   auto-skill-router/
     SKILL.md          # proactive skill discovery + two-tier safety vetting
   <skill-name>/
     SKILL.md          # one folder per skill, valid YAML frontmatter
-    references/       # optional supporting Markdown files
+    references/       # optional supporting Markdown files (nested ok)
+catalog/              # DEFERRED tier — vetted, tracked, NOT auto-synced
+  README.md           # Bloat Guardrail (two-tier rule, cap, promotion)
+SOURCES.md            # upstream repo, pinned hash, license, last vetted
+BOOTSTRAP.md          # one-command self-configuration for any account
 ```
+
+**Full-autopilot maintenance:** a bi-weekly upstream watcher checks
+every repo in [SOURCES.md](SOURCES.md) over read-only HTTPS (silent
+when nothing changed) and auto-updates only when all Markdown-only
+safety gates pass; any gate failure pauses and alerts the owner with
+the flagged diff — nothing is pushed. Peer Muse accounts nominate
+new clean Tier-1 skills to Jarvis in one line
+(`Skill nomination: <name> — <upstream URL> — <reason>`); Jarvis
+audits under the same gates and lands clean skills in `skills/`
+(under the 10 cap) or `catalog/`.
 
 ## Skills
 
