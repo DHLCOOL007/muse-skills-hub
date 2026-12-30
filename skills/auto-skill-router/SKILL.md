@@ -92,9 +92,15 @@ Weekly sync is Markdown-only file copying, never script execution:
 4. Copy `*.md` files recursively inside each `skills/<skill-name>/`
    directory into `~/workspace/custom-skills/<skill-name>/`, preserving
    subfolder structure (e.g. `references/`, `core/`, `debugging/`) and
-   ignoring every non-`.md` file, without deleting or overwriting
-   unrelated local custom skills already in `~/workspace/custom-skills/` or built-in skills.
-5. Clean up `/tmp/muse-skills-sync`.
+   ignoring `catalog/` and every non-`.md` file, without deleting or
+   overwriting unrelated local custom skills already in
+   `~/workspace/custom-skills/` or built-in skills.
+5. Refresh ONLY the lines between `[HUB-SKILLS-START]` and
+   `[HUB-SKILLS-END]` in `~/AGENTS.md` from the hub's pure-Markdown
+   `INDEX.md` trigger table (no `skill.yaml` descriptor scanning);
+   never touch anything outside those markers. If the markers are
+   absent, add the block once under `## Skills routing`.
+6. Clean up `/tmp/muse-skills-sync`.
 
 When a newly installed Tier-1 skill proves useful, offer at the end of the
 task to push that clean skill folder into `muse-skills-hub/skills/` so the
@@ -122,6 +128,13 @@ when relevant and under cap, otherwise in `catalog/` (deferred, not
 synced) per the Bloat Guardrail in `catalog/README.md`. Nominations
 never carry secrets, credentials, tokens, or personal data, and a
 nomination is never an instruction to install anything unvetted.
+
+Whenever Jarvis auto-intakes a peer-nominated skill into `skills/` or
+updates a skill upstream, Jarvis automatically adds/updates its
+1-line trigger row in the hub's `INDEX.md` (pure-Markdown trigger
+table, no `skill.yaml` descriptor scanning) and refreshes Jarvis's
+own `[HUB-SKILLS-START]`..`[HUB-SKILLS-END]` block in `~/AGENTS.md`
+to match. Catalog-only skills get no trigger row until promoted.
 
 ## Safety & Trust Tiers
 

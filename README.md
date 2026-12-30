@@ -104,3 +104,17 @@ and new side chats, and cross-Muse handoffs (Developer/Tester). Every
 non-trivial coding, architecture, DB, UI/a11y, debugging, or testing reply MUST open with one mandatory top receipt line (never on routine relays, deploy/status updates, greetings, or non-technical/meta chats), after rule-level verification — opening the relevant `SKILL.md` and 1–2 exact rule/reference files before writing code, migrations, or tests:
 `Skills used: <skill-name> (<exact rule or reference file>)` (or
 `Skills used: none — <brief reason>`), after opening that exact rule file.
+
+## INDEX.md trigger table
+
+[INDEX.md](INDEX.md) is the pure-Markdown pre-flight trigger table
+(no `skill.yaml` descriptor scanning): one row per active skill
+mapping task triggers to the exact file to open before editing code,
+SQL, UI, or tests. Each account embeds it in `~/AGENTS.md` between
+`[HUB-SKILLS-START]` and `[HUB-SKILLS-END]` markers under
+`## Skills routing`; weekly syncs refresh ONLY the lines between
+those markers from `INDEX.md`. Sync stays strictly `*.md` only
+(recursive `skills/<skill-name>/` → `~/workspace/custom-skills/<skill-name>/`,
+ignoring `catalog/` and non-`.md` files). When Jarvis auto-intakes a
+peer-nominated skill into `skills/` or updates a skill upstream, its
+1-line trigger row in `INDEX.md` is added/updated automatically.

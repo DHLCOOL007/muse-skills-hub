@@ -113,3 +113,11 @@ is public.
   (`Skill nomination: <name> — <upstream repo URL> — <1-line reason>`),
   or output that 1-line note in chat if unpeered. Jarvis audits and
   lands it in `skills/` (under cap) or `catalog/` automatically.
+- Trigger table: embed the hub's pure-Markdown `INDEX.md` (no
+  `skill.yaml` descriptor scanning) in `~/AGENTS.md` between
+  `[HUB-SKILLS-START]` and `[HUB-SKILLS-END]` markers under
+  `## Skills routing`, exactly once. Weekly syncs refresh ONLY the
+  lines between those markers from `INDEX.md`, alongside the strict
+  `*.md`-only recursive copy of `skills/<skill-name>/` into
+  `~/workspace/custom-skills/<skill-name>/` (ignoring `catalog/` and
+  non-`.md` files, preserving unrelated local custom skills).
